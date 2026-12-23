@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Apna-Tube",
-  "version": "3.0",
+  "version": "3.1",
   "description": "No options: ON auto-hides everything not from Apna College. By Zuni.",
   "minimum_chrome_version": "109",
   "offline_enabled": true,

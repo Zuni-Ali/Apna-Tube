@@ -7,7 +7,7 @@
 Turn it ON and everything else is auto-hidden or blocked in depth.
 No options. No distractions. Just study.
 
-[![Version](https://img.shields.io/badge/version-3.0-7c3aed?style=for-the-badge)](https://github.com/Zuni-Ali/Apna-Tube)
+[![Version](https://img.shields.io/badge/version-3.1-7c3aed?style=for-the-badge)](https://github.com/Zuni-Ali/Apna-Tube)
 [![Chrome](https://img.shields.io/badge/Chrome-MV3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](#install)
 [![Firefox](https://img.shields.io/badge/Firefox-supported-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](#install)
 [![By Zuni](https://img.shields.io/badge/by-Zuni-a78bfa?style=for-the-badge)](#)
