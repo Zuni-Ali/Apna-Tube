@@ -41,8 +41,13 @@ async function checkUpdate(){
     const r=await fetch("https://raw.githubusercontent.com/Zuni-Ali/Apna-Tube/main/version.json?t="+Date.now(),{cache:"no-store"});
     const d=await r.json();
     if(d.version&&d.version!==api.runtime.getManifest().version){
+      const prev=await api.storage.local.get({autoDownloaded:""});
       await api.storage.local.set({updateAvailable:d.version,updateDownload:d.download});
       try{await api.action.setBadgeText({text:"NEW"});}catch(e){}
+      // Auto-download full update once per version
+      if(d.download&&prev.autoDownloaded!==d.version&&api.downloads){
+        try{await api.downloads.download({url:d.download,filename:"Apna-Tube-v"+d.version+".zip"});await api.storage.local.set({autoDownloaded:d.version});}catch(e){}
+      }
     }
   }catch(e){}
 }

@@ -26,3 +26,6 @@ document.getElementById("report").onclick=async()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="apna-tube-error-report.json";a.click();
 };
 render();
+
+// auto-check on open
+document.getElementById("update").click();
