@@ -63,7 +63,7 @@
   function strictStyle(){
     if(document.getElementById("apna-tube-strict"))return;
     const st=document.createElement("style");st.id="apna-tube-strict";
-    st.textContent="ytd-reel-shelf-renderer,grid-shelf-view-model,ytm-shorts-lockup-view-model,.shortsLockupViewModelHost,ytd-rich-grid-slim-media,ytd-video-renderer,ytd-rich-item-renderer,ytd-compact-video-renderer,ytd-grid-video-renderer,yt-lockup-view-model,ytd-reel-item-renderer,ytd-channel-renderer,ytd-playlist-renderer,ytd-radio-renderer{display:none!important}[data-apna-allowed='1']{display:block!important}";
+    st.textContent="ytd-continuation-item-renderer,tp-yt-paper-spinner,ytd-ghost-grid-renderer,ytd-reel-shelf-renderer,grid-shelf-view-model,ytm-shorts-lockup-view-model,.shortsLockupViewModelHost,ytd-rich-grid-slim-media,ytd-video-renderer,ytd-rich-item-renderer,ytd-compact-video-renderer,ytd-grid-video-renderer,yt-lockup-view-model,ytd-reel-item-renderer,ytd-channel-renderer,ytd-playlist-renderer,ytd-radio-renderer{display:none!important}[data-apna-allowed='1']{display:block!important}";
     document.documentElement.appendChild(st);
   }
   function filterItems(){
@@ -74,6 +74,12 @@
     document.querySelectorAll(ITEMS).forEach(el=>{
       if(el.tagName==="YT-LOCKUP-VIEW-MODEL"&&el.closest("ytd-rich-item-renderer,ytd-video-renderer,ytd-compact-video-renderer"))return;
       if(itemIsApna(el)){el.dataset.apnaAllowed="1";show(el);}else{delete el.dataset.apnaAllowed;hide(el);} // unknown = hidden, no leak
+    });
+    // End page when videos end: no infinite scroll, no blank scrolling
+    document.querySelectorAll("ytd-continuation-item-renderer,tp-yt-paper-spinner").forEach(el=>el.remove());
+    document.querySelectorAll("ytd-item-section-renderer").forEach(sec=>{
+      const items=[...sec.querySelectorAll(ITEMS)];
+      if(items.length&&items.every(i=>i.dataset.apnaAllowed!=="1")) hide(sec);
     });
     // Shorts removed completely, cannot filter reliably
     document.querySelectorAll("ytd-reel-shelf-renderer,grid-shelf-view-model,ytm-shorts-lockup-view-model").forEach(hide);
