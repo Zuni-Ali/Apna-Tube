@@ -38,7 +38,7 @@ async function guardTab(tabId,url){
 api.tabs.onUpdated.addListener((tabId,info,tab)=>{if(info.url)guardTab(tabId,info.url);});
 async function checkUpdate(){
   try{
-    const r=await fetch("https://raw.githubusercontent.com/Zuni-Ali/Apna-Tube/main/version.json?t="+Date.now());
+    const r=await fetch("https://raw.githubusercontent.com/Zuni-Ali/Apna-Tube/main/version.json?t="+Date.now(),{cache:"no-store"});
     const d=await r.json();
     if(d.version&&d.version!==api.runtime.getManifest().version){
       await api.storage.local.set({updateAvailable:d.version,updateDownload:d.download});

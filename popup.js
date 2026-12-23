@@ -14,7 +14,7 @@ async function render(){
 document.getElementById("update").onclick=async(e)=>{
   e.target.textContent="Checking...";
   try{
-    const r=await fetch("https://raw.githubusercontent.com/Zuni-Ali/Apna-Tube/main/version.json?t="+Date.now());
+    const r=await fetch("https://raw.githubusercontent.com/Zuni-Ali/Apna-Tube/main/version.json?t="+Date.now(),{cache:"no-store"});
     const d=await r.json();
     if(d.version!==api.runtime.getManifest().version){e.target.textContent="Update "+d.version+" — Download";e.target.onclick=()=>api.tabs.create({url:d.download});}
     else e.target.textContent="Up to date ✓ v"+d.version;
